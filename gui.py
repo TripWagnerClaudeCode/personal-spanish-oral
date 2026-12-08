@@ -30,8 +30,14 @@ import study
 from conversation import Bus, Config, Engine
 
 PROJECT = Path(__file__).resolve().parent
-SETTINGS = PROJECT / "gui_settings.json"
-LOG = PROJECT / "gui.log"
+# The installed Windows app (SpanishPracticeSetup.exe, built with PyInstaller)
+# keeps progress, settings and the log in the user's folder, so reinstalling or
+# updating never touches them. A source install keeps them in this folder.
+FROZEN = bool(getattr(sys, "frozen", False))
+DATA = (Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "Spanish Practice"
+        if FROZEN else PROJECT)
+SETTINGS = DATA / "gui_settings.json"
+LOG = DATA / "gui.log"
 
 DEFAULTS = {
     "script": "las-vacaciones", "role": "A", "level": "cue", "deviate": 20,
@@ -1316,13 +1322,47 @@ def show_fatal(text: str) -> None:
         pass
 
 
+def selftest(out: str) -> int:
+    """Installed-app check used by the build: the bundled voice and speech
+    models work, the scripts load and a Tk window opens. Writes JSON to out."""
+    result = {"ok": False, "scripts_dir": str(study.SCRIPTS)}
+    try:
+        import tempfile
+        from asr import ASR
+        from audio import TTS, to16k
+        result["scripts"] = study.list_slugs()
+        line = study.load_script(result["scripts"][0])["turns"][0]["text"]
+        audio, sr = TTS(cache_dir=Path(tempfile.mkdtemp())).synth(line, study.PARTNER_VOICE)
+        heard = ASR("small", prompt=study.NAMES_PROMPT).transcribe(to16k(audio, sr))
+        root = tk.Tk()
+        root.withdraw()
+        root.update()
+        root.destroy()
+        result.update(line=line, heard=heard, ok=bool(heard.strip()))
+    except Exception:
+        result["error"] = traceback.format_exc()
+    Path(out).write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    return 0 if result["ok"] else 1
+
+
 def main():
+    if FROZEN:
+        DATA.mkdir(parents=True, exist_ok=True)
     no_console_streams()
     ap = argparse.ArgumentParser(description="Spanish oral practice window")
     ap.add_argument("--db", default=None)
     ap.add_argument("--sim", help="simulated mic plan (testing)")
     ap.add_argument("--autostart", action="store_true")
+    ap.add_argument("--selftest", metavar="OUT.json", help=argparse.SUPPRESS)
     opts = ap.parse_args()
+    if FROZEN:
+        import latest_scripts
+        log_error(latest_scripts.update(DATA))
+        latest_scripts.use(DATA, study)
+        if opts.db is None:
+            opts.db = str(DATA / "progress.db")
+    if opts.selftest:
+        sys.exit(selftest(opts.selftest))
     if sys.platform == "win32":
         windows_setup()
     root = tk.Tk()

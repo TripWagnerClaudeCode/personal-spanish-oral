@@ -3,6 +3,7 @@ installed PyAV cannot decode files, so never pass a path)."""
 from __future__ import annotations
 
 import os
+from pathlib import Path
 
 import numpy as np
 
@@ -21,7 +22,11 @@ class ASR:
 
     def local_path(self) -> str | None:
         """Folder of the Whisper model if it is completely downloaded, else
-        None. Never uses the network."""
+        None. Never uses the network. The installed Windows app carries it in
+        models/faster-whisper-<size>."""
+        bundled = Path(__file__).resolve().parent / "models" / f"faster-whisper-{self.size}"
+        if all((bundled / f).is_file() for f in MODEL_FILES):
+            return str(bundled)
         try:
             from faster_whisper.utils import download_model
             path = download_model(self.size, local_files_only=True)
@@ -38,11 +43,11 @@ class ASR:
     def _load(self):
         if self._model is None:
             from faster_whisper import WhisperModel
-            if self.cached():
-                # downloaded before: load it from disk without asking Hugging Face
-                # for updates (no network at every start; works offline)
-                self._model = WhisperModel(self.size, device="cpu", compute_type="int8",
-                                           local_files_only=True)
+            path = self.local_path()
+            if path:
+                # downloaded before (or bundled): load it from disk without asking
+                # Hugging Face for updates (no network at every start; works offline)
+                self._model = WhisperModel(path, device="cpu", compute_type="int8")
                 return self._model
             try:
                 self._model = WhisperModel(self.size, device="cpu", compute_type="int8")

@@ -10,3 +10,4 @@
 *.png binary
 *.onnx binary
 *.bin binary
+*.iss text eol=crlf

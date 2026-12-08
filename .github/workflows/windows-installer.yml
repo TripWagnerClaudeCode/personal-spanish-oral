@@ -1,0 +1,133 @@
+# Builds SpanishPracticeSetup.exe on a Windows runner: the app (PyInstaller) with
+# Python, the packages and both models inside, wrapped in an Inno Setup
+# installer. It self-tests the built app, installs it the way a user would, opens
+# it, and (for a v* tag, or when started by hand with "publish") attaches the
+# installer to a GitHub release.
+#
+# Publish a new version: Actions > windows installer > Run workflow, enter the
+# version and tick "publish". Script edits do NOT need a new installer: the app
+# downloads the latest scripts from this repo when it starts.
+name: windows installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version, e.g. 1.0.1"
+        required: true
+        default: "1.0.0"
+      publish:
+        description: "Publish it as a GitHub release"
+        type: boolean
+        default: false
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 75
+    env:
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: "1"
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: astral-sh/setup-uv@v7
+
+      - name: Version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq 'tag') { $v = $env:GITHUB_REF_NAME.TrimStart('v') } else { $v = $env:INPUT_VERSION }
+          if ($v -notmatch '^\d+\.\d+\.\d+$') { throw "version must look like 1.0.0, got '$v'" }
+          "APP_VERSION=$v" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "Version $v"
+
+      - name: Python and packages
+        run: |
+          uv python install 3.12
+          uv venv --managed-python --python 3.12 .venv
+          uv pip install --python .venv\Scripts\python.exe -r requirements.lock pyinstaller
+          if ($LASTEXITCODE) { exit 1 }
+
+      - name: Models (Kokoro voices + Whisper small)
+        run: |
+          New-Item -ItemType Directory -Force models | Out-Null
+          $base = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0'
+          $files = @{
+            'kokoro-v1.0.onnx' = '7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5'
+            'voices-v1.0.bin'  = 'bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d'
+          }
+          foreach ($f in $files.Keys) {
+            Invoke-WebRequest "$base/$f" -OutFile "models/$f"
+            $h = (Get-FileHash "models/$f" -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($h -ne $files[$f]) { throw "checksum mismatch for $f" }
+          }
+          .venv\Scripts\python.exe -c "from huggingface_hub import snapshot_download; snapshot_download('Systran/faster-whisper-small', local_dir='models/faster-whisper-small', allow_patterns=['config.json', 'model.bin', 'tokenizer.json', 'vocabulary.*'])"
+          if ($LASTEXITCODE) { exit 1 }
+          Get-ChildItem -Recurse models | Select-Object FullName, Length | Format-Table -AutoSize
+
+      - name: Build the app (PyInstaller)
+        run: |
+          $collect = 'kokoro_onnx', 'espeakng_loader', 'phonemizer', 'faster_whisper', 'ctranslate2',
+                     'onnxruntime', 'sounddevice', '_sounddevice_data', 'soundfile', '_soundfile_data', 'av'
+          $pyi = @('--noconfirm', '--windowed', '--name', 'SpanishPractice', '--icon', 'assets\icon.ico',
+                   '--add-data', 'scripts;scripts', '--add-data', 'variants.json;.',
+                   '--add-data', 'assets;assets', '--add-data', 'models;models')
+          foreach ($c in $collect) { $pyi += @('--collect-all', $c) }
+          .venv\Scripts\pyinstaller.exe @pyi gui.py
+          if ($LASTEXITCODE) { exit 1 }
+          "{0:N0} MB" -f ((Get-ChildItem -Recurse dist\SpanishPractice | Measure-Object Length -Sum).Sum / 1MB)
+
+      - name: Self-test the built app (voices, speech model, scripts, window)
+        run: |
+          $out = "$pwd\selftest.json"
+          $p = Start-Process dist\SpanishPractice\SpanishPractice.exe -ArgumentList '--selftest', "`"$out`"" -Wait -PassThru
+          if (Test-Path $out) { Get-Content $out } else { Write-Host '::error::no self-test output' }
+          $log = "$env:LOCALAPPDATA\Spanish Practice\gui.log"
+          if (Test-Path $log) { Get-Content $log }
+          if ($p.ExitCode -ne 0) { Write-Host "::error::self-test failed (exit $($p.ExitCode))"; exit 1 }
+
+      - name: Make the installer (Inno Setup)
+        run: |
+          choco upgrade innosetup -y --no-progress | Out-Null
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DAppVersion=$env:APP_VERSION" installer\SpanishPractice.iss
+          if ($LASTEXITCODE) { exit 1 }
+          Get-Item dist\SpanishPracticeSetup.exe | ForEach-Object { "{0} {1:N0} MB" -f $_.Name, ($_.Length / 1MB) }
+
+      - name: Install it like a user would and open it
+        run: |
+          Remove-Item -Recurse -Force "$env:LOCALAPPDATA\Spanish Practice" -ErrorAction SilentlyContinue
+          $p = Start-Process dist\SpanishPracticeSetup.exe -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait -PassThru
+          if ($p.ExitCode) { throw "installer exit code $($p.ExitCode)" }
+          $exe = "$env:LOCALAPPDATA\Programs\Spanish Practice\SpanishPractice.exe"
+          if (-not (Test-Path $exe)) { throw "not installed at $exe" }
+          foreach ($lnk in @((Join-Path ([Environment]::GetFolderPath('Desktop')) 'Spanish Practice.lnk'),
+                             (Join-Path ([Environment]::GetFolderPath('Programs')) 'Spanish Practice.lnk'))) {
+            if (-not (Test-Path $lnk)) { throw "missing shortcut $lnk" }
+          }
+          $app = Start-Process $exe -PassThru
+          Start-Sleep -Seconds 30
+          $log = "$env:LOCALAPPDATA\Spanish Practice\gui.log"
+          if (Test-Path $log) { Get-Content $log }
+          if ($app.HasExited) { throw "the app closed by itself (exit code $($app.ExitCode))" }
+          Stop-Process -Id $app.Id -Force
+          if ((Test-Path $log) -and (Select-String -Path $log -Pattern 'Traceback' -Quiet)) { throw 'the app logged an error' }
+          Get-ChildItem "$env:LOCALAPPDATA\Spanish Practice\scripts" | Select-Object Name, Length
+
+      - name: Publish the release
+        if: github.ref_type == 'tag' || inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "v$env:APP_VERSION"
+          $notes = "Windows installer for Spanish Practice. Download SpanishPracticeSetup.exe, double-click it, and if Windows says 'Windows protected your PC', click More info > Run anyway. See docs/WINDOWS.md."
+          gh release create $tag dist\SpanishPracticeSetup.exe --title "Spanish Practice $env:APP_VERSION" --notes $notes --target $env:GITHUB_SHA
+          if ($LASTEXITCODE) { exit 1 }

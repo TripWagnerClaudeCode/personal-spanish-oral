@@ -1,0 +1,78 @@
+# Publishes the browser version (web/) to GitHub Pages. It voices the script
+# lines with Kokoro (tools/build_web.py) on every push that changes the scripts,
+# the rewordings or the page, so a script edit pushed to main reaches the web
+# version a few minutes later. Clips are cached by text, so only changed lines
+# are voiced again.
+name: web version
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - "scripts/**"
+      - "variants.json"
+      - "tools/build_web.py"
+      - "audio.py"
+      - "study.py"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: astral-sh/setup-uv@v7
+
+      - name: Python and packages
+        run: |
+          uv python install 3.12
+          uv venv --managed-python --python 3.12 .venv
+          uv pip install --python .venv/bin/python -r requirements.lock
+
+      - name: Kokoro voice models
+        run: |
+          mkdir -p models
+          base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          curl -fsSL --retry 3 -o models/kokoro-v1.0.onnx "$base/kokoro-v1.0.onnx"
+          curl -fsSL --retry 3 -o models/voices-v1.0.bin "$base/voices-v1.0.bin"
+          echo "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5  models/kokoro-v1.0.onnx" | sha256sum -c
+          echo "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  models/voices-v1.0.bin" | sha256sum -c
+
+      - name: Reuse clips from earlier builds
+        uses: actions/cache@v6
+        with:
+          path: web/data/audio
+          key: webaudio-${{ hashFiles('scripts/**', 'variants.json', 'study.py') }}
+          restore-keys: webaudio-
+
+      - name: Voice the lines and write the manifest
+        run: .venv/bin/python tools/build_web.py
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

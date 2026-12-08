@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spanish Practice</title>
+<meta name="description" content="Practice the SPAN 1100 oral exam dialogues out loud. Speech is checked in your browser; nothing is uploaded.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <img src="icon.png" alt="" class="logo" width="28" height="28">
+  <h1>Spanish Practice</h1>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tabbtn-conv" data-tab="conv" aria-selected="true">Conversation</button>
+    <button type="button" role="tab" id="tabbtn-review" data-tab="review" aria-selected="false">Review</button>
+    <button type="button" role="tab" id="tabbtn-progress" data-tab="progress" aria-selected="false">Progress</button>
+  </nav>
+  <div id="model-chip" class="model-chip" title="Speech recognition runs in this browser">Speech model: starting…</div>
+</header>
+
+<div class="layout">
+  <aside class="side" id="side" aria-label="Settings">
+    <button type="button" id="start-side" class="btn-start" disabled>▶&nbsp; Start conversation</button>
+
+    <label class="head" for="script">Script</label>
+    <select id="script" class="setup"></select>
+
+    <div class="head">You are</div>
+    <div class="seg" id="role" role="radiogroup" aria-label="You are">
+      <label><input type="radio" name="role" value="A" class="setup"><span id="role-a">Trip (A)</span></label>
+      <label><input type="radio" name="role" value="B" class="setup"><span id="role-b">Owen (B)</span></label>
+    </div>
+
+    <div class="head">Level</div>
+    <div class="radios" id="level" role="radiogroup" aria-label="Level">
+      <label><input type="radio" name="level" value="readalong" class="setup"><b>Read along</b> <span>whole line on screen</span></label>
+      <label><input type="radio" name="level" value="cue" class="setup"><b>Cue</b> <span>only your first words</span></label>
+      <label><input type="radio" name="level" value="blank" class="setup"><b>Blank</b> <span>nothing on screen</span></label>
+      <label><input type="radio" name="level" value="exam" class="setup"><b>Exam</b> <span id="exam-info">no hints, partner may reword</span></label>
+    </div>
+
+    <div class="head">Lines <span class="sub">(empty = whole script)</span></div>
+    <div class="range-row">
+      <label for="from">from</label><input type="number" id="from" class="setup" min="1" max="99" inputmode="numeric">
+      <label for="to">to</label><input type="number" id="to" class="setup" min="1" max="99" inputmode="numeric">
+      <button type="button" id="clear-range" class="btn-small setup">All</button>
+    </div>
+
+    <div class="head"><label for="speed">Partner's speed</label> <span id="speed-label" class="sub"></span></div>
+    <input type="range" id="speed" min="0.6" max="1.2" step="0.05">
+
+    <div class="head">Pronunciation</div>
+    <div class="radios" id="leniency" role="radiogroup" aria-label="Pronunciation">
+      <label><input type="radio" name="leniency" value="strict"><b>Strict</b> <span>only accents, spelling forgiven</span></label>
+      <label><input type="radio" name="leniency" value="balanced"><b>Balanced</b> <span>also one sound off</span></label>
+      <label><input type="radio" name="leniency" value="memorization"><b>Memorization</b> <span>any word that sounds close</span></label>
+    </div>
+
+    <label class="check"><input type="checkbox" id="show-en"> Show the English once a line is said</label>
+
+    <label class="head" for="mic">Microphone</label>
+    <select id="mic" class="setup"><option value="">Default microphone</option></select>
+    <p class="hint" id="mic-note">The list fills in after you allow the microphone.</p>
+  </aside>
+
+  <main>
+    <section id="tab-conv" class="tab" role="tabpanel" aria-labelledby="tabbtn-conv">
+      <div class="status-card">
+        <span class="dot" id="dot" aria-hidden="true"></span>
+        <div class="status-texts">
+          <div id="status" class="status" aria-live="polite">Ready when you are</div>
+          <div id="note" class="note" aria-live="polite"></div>
+        </div>
+        <div class="meter-box">
+          <div id="counter" class="counter"></div>
+          <div class="meter-row"><span>mic</span><div class="meter"><div id="meter-bar"></div></div></div>
+        </div>
+      </div>
+
+      <div id="script-view" class="script-view">
+        <div id="welcome" class="welcome">
+          <button type="button" id="start-main" class="btn-start btn-huge" disabled>▶&nbsp; Start conversation</button>
+          <p class="lead">Your partner says his lines out loud. When it says <b>Listening…</b>, say your line.
+            He answers as soon as you stop, like the real exam.</p>
+          <p class="small">Your browser will ask to use the microphone: click <b>Allow</b>.
+            A headset is recommended, so the microphone does not hear your partner.
+            Your voice is checked on this computer and never uploaded.</p>
+          <div id="model-card" class="model-card">
+            <div id="model-title" class="model-title">Getting the speech model ready…</div>
+            <div class="bar"><div id="model-bar"></div></div>
+            <div id="model-text" class="model-text"></div>
+          </div>
+          <p id="slow-note" class="small slow-note" hidden></p>
+        </div>
+        <div id="rows" class="rows" hidden></div>
+      </div>
+
+      <div class="controls" id="controls">
+        <button type="button" data-cmd="back" disabled>⏮ Back<kbd>Left arrow</kbd></button>
+        <button type="button" data-cmd="retry" disabled>↻ Retry my line<kbd>R</kbd></button>
+        <button type="button" data-cmd="otra_vez" disabled>⟳ Otra vez<kbd>O</kbd></button>
+        <button type="button" data-cmd="skip" disabled>⏭ Skip line<kbd>S</kbd></button>
+        <button type="button" data-cmd="continue" disabled>▶ Continue<kbd>Enter</kbd></button>
+        <button type="button" data-cmd="hint" disabled>? Hint<kbd>H</kbd></button>
+        <button type="button" data-cmd="hear" disabled>♪ Hear my line<kbd>L</kbd></button>
+        <button type="button" data-cmd="pause" id="btn-pause" disabled>⏸ Pause<kbd>Space</kbd></button>
+        <button type="button" data-cmd="stop" disabled>⏹ Stop<kbd>Esc</kbd></button>
+        <button type="button" data-cmd="restart" disabled>⟲ Start over<kbd>&nbsp;</kbd></button>
+      </div>
+    </section>
+
+    <section id="tab-review" class="tab" role="tabpanel" aria-labelledby="tabbtn-review" hidden>
+      <div class="panel">
+        <h2 id="rev-big">No run yet.</h2>
+        <p id="rev-small" class="small">Finish or stop a conversation to see it here.</p>
+        <div class="rev-buttons">
+          <button type="button" id="rev-missed" class="btn" disabled>Practice the lines I missed</button>
+          <button type="button" id="rev-again" class="btn btn-light" disabled>Practice the whole script again</button>
+        </div>
+      </div>
+      <div class="panel table-panel">
+        <table class="table" id="rev-table">
+          <thead><tr><th>Line</th><th>First try</th><th>Final</th><th>Tries</th><th>Hint</th><th>Your line</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="panel" id="rev-detail"><p class="small">Click a line to see each try word by word.</p></div>
+    </section>
+
+    <section id="tab-progress" class="tab" role="tabpanel" aria-labelledby="tabbtn-progress" hidden>
+      <div class="panel">
+        <h2 id="prog-title">Progress</h2>
+        <p class="small" id="prog-sub">Every try is saved in this browser only.</p>
+      </div>
+      <div class="panel table-panel">
+        <table class="table" id="prog-table">
+          <thead><tr><th>Line</th><th>Your line</th><th>Tries</th><th>Last</th><th>Best</th><th>Average</th><th>Last practiced</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

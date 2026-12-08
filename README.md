@@ -13,7 +13,8 @@ computer.
 
 ## Install
 
-- **Windows 10 or 11, easiest:** download and run
+- **Any computer, nothing to install:** open **[the web version](https://tripwagnerclaudecode.github.io/personal-spanish-oral/)** in Edge or Chrome. Speech recognition (Whisper) runs inside the browser, so your voice stays on your computer. Source: [web/](web/). It is rebuilt and published by `.github/workflows/pages.yml` whenever the scripts change.
+- **Windows 10 or 11, installer (blocked if Smart App Control is on):** download and run
   **[SpanishPracticeSetup.exe](https://github.com/TripWagnerClaudeCode/personal-spanish-oral/releases/latest/download/SpanishPracticeSetup.exe)** (about 1 GB, from the Releases page). It has
   everything inside, needs no administrator rights, and gets script updates from this repo
   each time it opens. Guide: [docs/WINDOWS.md](docs/WINDOWS.md).

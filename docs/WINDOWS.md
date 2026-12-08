@@ -1,6 +1,21 @@
 # Spanish Practice on Windows
 
-## The easy way: the installer
+## The easiest way: open it in your browser
+
+1. Open **[https://tripwagnerclaudecode.github.io/personal-spanish-oral/](https://tripwagnerclaudecode.github.io/personal-spanish-oral/)** in **Microsoft Edge** or **Google Chrome**.
+2. The first time, the page downloads the speech-recognition model once. Wait for the
+   progress bar to finish. Next time it opens right away from your browser's storage.
+3. When the browser asks to use your microphone, click **Allow**.
+4. Under **You are**, choose **Owen (B)**, pick the script, and press **Start conversation**.
+
+Nothing is installed, so Windows Smart App Control has nothing to block. Speech
+recognition runs inside your browser: your voice never leaves your computer. Your
+progress is saved in that browser on that computer. Script changes appear on the page
+automatically a few minutes after they are pushed to GitHub.
+
+Use a headset with a microphone. With speakers, the microphone hears your partner's voice.
+
+## The installer (if Smart App Control is off)
 
 1. Download **[SpanishPracticeSetup.exe](https://github.com/TripWagnerClaudeCode/personal-spanish-oral/releases/latest/download/SpanishPracticeSetup.exe)** (about 1 GB). It is also on this
    project's **Releases** page on GitHub.

@@ -234,13 +234,14 @@ class TestRealScripts(unittest.TestCase):
 
     def test_real_line_errors(self):
         compras = load_turns("de-compras")
-        line = compras[13]["text"]  # La camisa cuesta treinta dólares y los pantalones, cuarenta.
+        # a line from an earlier version of the script (numbers as digits)
+        line = "La camisa cuesta treinta dólares y los pantalones, cuarenta."
         r = align(line, "la camisa cuesta 30 dólares y pantalones cuarenta")
         self.assertEqual(r.missing, ["los"])
         self.assertEqual(r.n_target, 9)
         self.assertAlmostEqual(r.accuracy, 8 / 9)
 
-        line = compras[24]["text"]  # Este abrigo negro es muy popular, ¡hoy vendí cinco!
+        line = next(t["text"] for t in compras.values() if t["text"].startswith("Este abrigo negro"))
         r = align(line, "este abrigo negro es muy popular hoy vende cinco")
         self.assertEqual(r.substituted, [("vendí", "vende")])
 

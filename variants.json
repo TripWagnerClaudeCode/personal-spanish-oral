@@ -273,37 +273,21 @@
     },
     "10": {
       "variants": [
-        "Talla mediana. ¿En qué colores las tienen?",
-        "Uso la mediana. ¿Qué colores tienen?",
-        "Mediana, por favor. ¿De qué colores las tienen? Me gusta mucho el azul."
+        "Talla mediana.",
+        "Uso talla mediana.",
+        "Mediana, por favor."
       ],
-      "keywords": ["mediana", "colores"]
+      "keywords": ["mediana"]
     },
     "11": {
       "variants": [
-        "Las tenemos en blanco y en azul. La azul hace juego con estos pantalones negros.",
-        "En blanco y azul. La camisa azul hace juego con estos pantalones negros.",
-        "En blanco y en azul. La azul hace juego con estos pantalones negros, y los pantalones también están en rebaja."
+        "Esta camisa va muy bien con estos pantalones negros.",
+        "Mire, esta camisa hace juego con estos pantalones negros.",
+        "Esta camisa hace juego con estos pantalones negros. ¡Es muy elegante!"
       ],
-      "keywords": ["blanco", "azul", "hace juego con", "pantalones negros"]
+      "keywords": ["camisa", "hace juego con", "pantalones negros"]
     },
     "12": {
-      "variants": [
-        "¿Cuánto cuestan los pantalones y la camisa?",
-        "¿Qué precio tienen la camisa y los pantalones?",
-        "¡Me gustan! ¿Cuánto cuestan la camisa y los pantalones?"
-      ],
-      "keywords": ["cuestan", "camisa", "pantalones"]
-    },
-    "13": {
-      "variants": [
-        "La camisa cuesta treinta dólares, y los pantalones cuestan cuarenta.",
-        "Los pantalones cuestan cuarenta dólares y la camisa, treinta.",
-        "La camisa cuesta treinta dólares y los pantalones, cuarenta. Es un buen precio."
-      ],
-      "keywords": ["camisa", "cuesta", "treinta", "cuarenta"]
-    },
-    "14": {
       "variants": [
         "¿Me puedo probar las dos cosas?",
         "¿Puedo probarme la camisa y los pantalones?",
@@ -311,7 +295,7 @@
       ],
       "keywords": ["probarme", "dos cosas"]
     },
-    "15": {
+    "13": {
       "variants": [
         "¡Por supuesto! El probador está al lado de la caja.",
         "¡Claro que sí! El probador está junto a la caja.",
@@ -319,15 +303,15 @@
       ],
       "keywords": ["claro", "probador", "caja"]
     },
-    "16": {
+    "14": {
       "variants": [
-        "La camisa me gusta; es muy cómoda y está de moda. Pero los pantalones son demasiado largos.",
-        "Me gusta mucho la camisa, es cómoda y moderna. Pero los pantalones me quedan muy largos.",
-        "Me gusta la camisa, es muy cómoda y está de moda. Pero los pantalones son muy largos. ¿Tiene otros?"
+        "Me gusta mucho la camisa, es muy hermosa. Pero los pantalones son demasiado largos.",
+        "La camisa es muy hermosa, me gusta. Pero los pantalones son muy largos.",
+        "Me gusta la camisa, es muy hermosa y cómoda. Pero los pantalones son muy largos para mí."
       ],
-      "keywords": ["camisa", "cómoda", "de moda", "pantalones", "largos"]
+      "keywords": ["camisa", "hermosa", "pantalones", "largos"]
     },
-    "17": {
+    "15": {
       "variants": [
         "Aquí tiene otros más cortos.",
         "Tome, estos pantalones son más cortos.",
@@ -335,7 +319,7 @@
       ],
       "keywords": ["cortos"]
     },
-    "18": {
+    "16": {
       "variants": [
         "¡Estos sí son mi talla! Compro las dos cosas. ¿Cuánto es todo?",
         "¡Perfecto, estos me quedan bien! Me llevo las dos cosas. ¿Cuánto es en total?",
@@ -343,7 +327,7 @@
       ],
       "keywords": ["talla", "compro", "cuánto es todo"]
     },
-    "19": {
+    "17": {
       "variants": [
         "Son setenta dólares en total, pero con la rebaja son solo cuarenta y nueve.",
         "Todo cuesta setenta dólares, pero con la rebaja cuesta cuarenta y nueve.",
@@ -351,7 +335,7 @@
       ],
       "keywords": ["setenta", "rebaja", "cuarenta y nueve"]
     },
-    "20": {
+    "18": {
       "variants": [
         "¡Qué ganga, qué barato! Pago en efectivo.",
         "¡Es una ganga, muy barato! Voy a pagar en efectivo.",
@@ -359,7 +343,7 @@
       ],
       "keywords": ["ganga", "barato", "pago", "efectivo"]
     },
-    "21": {
+    "19": {
       "variants": [
         "Gracias. ¡Hasta pronto!",
         "Muchas gracias. ¡Adiós!",
@@ -367,7 +351,7 @@
       ],
       "keywords": ["gracias", "hasta luego"]
     },
-    "22": {
+    "20": {
       "variants": [
         "Buenas tardes, señor. ¿Qué busca?",
         "Buenas tardes. ¿En qué le puedo ayudar, señor?",
@@ -375,7 +359,7 @@
       ],
       "keywords": ["buenas tardes", "señor", "mirando"]
     },
-    "23": {
+    "21": {
       "variants": [
         "Busco un abrigo para el invierno.",
         "Necesito un abrigo para el invierno.",
@@ -383,7 +367,7 @@
       ],
       "keywords": ["buscando", "abrigo", "invierno"]
     },
-    "24": {
+    "22": {
       "variants": [
         "Este abrigo negro es muy popular. ¡Vendí cinco hoy!",
         "Le recomiendo este abrigo negro, es muy popular. ¡Hoy vendí cinco!",
@@ -391,7 +375,7 @@
       ],
       "keywords": ["abrigo negro", "popular", "vendí", "cinco"]
     },
-    "25": {
+    "23": {
       "variants": [
         "¡Me gusta mucho! ¿Cuánto es?",
         "¡Qué bonito! ¿Qué precio tiene?",
@@ -399,7 +383,7 @@
       ],
       "keywords": ["gusta", "cuánto cuesta"]
     },
-    "26": {
+    "24": {
       "variants": [
         "Son cien dólares.",
         "Su precio es cien dólares.",
@@ -407,7 +391,7 @@
       ],
       "keywords": ["cien", "dólares"]
     },
-    "27": {
+    "25": {
       "variants": [
         "Es un poco caro, pero es perfecto para el invierno. ¡Me lo llevo!",
         "Es algo caro, pero es ideal para el invierno. ¡Lo compro!",
@@ -415,7 +399,7 @@
       ],
       "keywords": ["caro", "perfecto", "invierno", "llevo"]
     },
-    "28": {
+    "26": {
       "variants": [
         "¡Excelente! Muchas gracias, señor. ¡Hasta luego!",
         "¡Muy bien! Gracias, señor. ¡Adiós!",
@@ -423,7 +407,7 @@
       ],
       "keywords": ["excelente", "gracias", "adiós"]
     },
-    "29": {
+    "27": {
       "variants": [
         "¡Tu abrigo es muy bonito!",
         "¡Me gusta mucho tu abrigo!",
@@ -431,7 +415,7 @@
       ],
       "keywords": ["bonito", "abrigo"]
     },
-    "30": {
+    "28": {
       "variants": [
         "¡Gracias! ¿Y qué compraste tú?",
         "¡Muchas gracias! ¿Compraste algo tú?",
@@ -439,7 +423,7 @@
       ],
       "keywords": ["gracias", "compraste"]
     },
-    "31": {
+    "29": {
       "variants": [
         "Fui al almacén y compré una camisa y pantalones. Regateé mucho y pagué solo cuarenta y nueve dólares.",
         "Compré una camisa y pantalones en el almacén. Regateé mucho, ¡y solo pagué cuarenta y nueve dólares!",
@@ -447,7 +431,7 @@
       ],
       "keywords": ["almacén", "camisa", "pantalones", "regateé", "pagué", "cuarenta y nueve"]
     },
-    "32": {
+    "30": {
       "variants": [
         "¿Y la camisa, te gustó?",
         "¿Te gustó la camisa que compraste?",
@@ -455,7 +439,7 @@
       ],
       "keywords": ["gustó", "camisa"]
     },
-    "33": {
+    "31": {
       "variants": [
         "Sí, me gustó muchísimo. ¡Era perfecto para la fiesta!",
         "¡Sí, mucho! Era perfecto para la fiesta.",
@@ -463,7 +447,7 @@
       ],
       "keywords": ["gustó", "perfecto", "fiesta"]
     },
-    "34": {
+    "32": {
       "variants": [
         "¡Qué bueno!",
         "¡Muy bien!",
@@ -471,7 +455,7 @@
       ],
       "keywords": ["qué bien"]
     },
-    "35": {
+    "33": {
       "variants": [
         "¡Sí! Tengo clase a las cuatro. ¡Nos vemos mañana, Owen!",
         "¡Sí! Ahora tengo que ir a mi clase de las cuatro. ¡Hasta mañana, Owen!",
@@ -479,7 +463,7 @@
       ],
       "keywords": ["clase", "cuatro", "hasta mañana"]
     },
-    "36": {
+    "34": {
       "variants": [
         "¡Adiós, Trip! ¡Hasta mañana!",
         "¡Chao, Trip! ¡Nos vemos pronto!",

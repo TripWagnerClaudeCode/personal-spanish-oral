@@ -34,3 +34,6 @@ desktop.ini
 *.swp
 .env
 .claude/settings.local.json
+
+# browser version: built by tools/build_web.py (CI publishes it to GitHub Pages)
+web/data/

@@ -94,16 +94,16 @@
     {
       "n": 10,
       "speaker": "A",
-      "text": "Mediana. ¿De qué colores las tienen?",
-      "en": "Medium. What colors do you have them in?",
+      "text": "Mediana.",
+      "en": "Medium.",
       "vocab": [],
       "section": "2. En el almacén | Owen = salesperson (dependiente) · Trip = customer (cliente)"
     },
     {
       "n": 11,
       "speaker": "B",
-      "text": "En blanco y en azul. La azul hace juego con estos pantalones negros.",
-      "en": "In white and in blue. The blue one goes with (lit. \"matches\") these black pants.",
+      "text": "Esta camisa hace juego con estos pantalones negros.",
+      "en": "This shirt goes with (lit. \"matches\") these black pants.",
       "vocab": [
         "hace juego con"
       ],
@@ -112,53 +112,34 @@
     {
       "n": 12,
       "speaker": "A",
-      "text": "¿Cuánto cuestan la camisa y los pantalones?",
-      "en": "How much do the shirt and the pants cost?",
-      "vocab": [
-        "cuestan"
-      ],
-      "section": "2. En el almacén | Owen = salesperson (dependiente) · Trip = customer (cliente)"
-    },
-    {
-      "n": 13,
-      "speaker": "B",
-      "text": "La camisa cuesta treinta dólares y los pantalones, cuarenta.",
-      "en": "The shirt costs thirty dollars and the pants, forty.",
-      "vocab": [
-        "cuesta"
-      ],
-      "section": "2. En el almacén | Owen = salesperson (dependiente) · Trip = customer (cliente)"
-    },
-    {
-      "n": 14,
-      "speaker": "A",
       "text": "¿Puedo probarme las dos cosas?",
       "en": "Can I try on both things?",
       "vocab": [],
       "section": "2. En el almacén | Owen = salesperson (dependiente) · Trip = customer (cliente)"
     },
     {
-      "n": 15,
+      "n": 13,
       "speaker": "B",
       "text": "¡Claro! El probador está al lado de la caja.",
       "en": "Of course! The dressing room is next to the register.",
       "vocab": [
-        "probador"
+        "probador",
+        "caja"
       ],
       "section": "2. En el almacén | Owen = salesperson (dependiente) · Trip = customer (cliente)"
     },
     {
-      "n": 16,
+      "n": 14,
       "speaker": "A",
-      "text": "Me gusta la camisa, es muy cómoda y está de moda. Pero los pantalones son muy largos.",
-      "en": "I like the shirt, it's very comfortable and it's in style. But the pants are really long.",
+      "text": "Me gusta la camisa, es muy hermosa. Pero los pantalones son muy largos.",
+      "en": "I like the shirt, it's very beautiful. But the pants are really long.",
       "vocab": [
         "largos"
       ],
       "section": "2. En el almacén | Owen = salesperson (dependiente) · Trip = customer (cliente)"
     },
     {
-      "n": 17,
+      "n": 15,
       "speaker": "B",
       "text": "Aquí tiene unos más cortos.",
       "en": "Here are (lit. \"here you have\") some shorter ones.",
@@ -168,9 +149,9 @@
       "section": "2. En el almacén | Owen = salesperson (dependiente) · Trip = customer (cliente)"
     },
     {
-      "n": 18,
+      "n": 16,
       "speaker": "A",
-      "text": "¡Estos sí son de mi talla! Compro las dos cosas, ¿cuánto es todo?",
+      "text": "¡Estos son de mi talla! Compro las dos cosas, ¿cuánto es todo?",
       "en": "These are my size! I'll buy (lit. \"I buy\") both things, how much is everything?",
       "vocab": [
         "talla"
@@ -178,7 +159,7 @@
       "section": "2. En el almacén | Owen = salesperson (dependiente) · Trip = customer (cliente)"
     },
     {
-      "n": 19,
+      "n": 17,
       "speaker": "B",
       "text": "Son setenta dólares, pero con la rebaja son cuarenta y nueve.",
       "en": "It's seventy dollars, but with the sale it's forty-nine.",
@@ -188,7 +169,7 @@
       "section": "2. En el almacén | Owen = salesperson (dependiente) · Trip = customer (cliente)"
     },
     {
-      "n": 20,
+      "n": 18,
       "speaker": "A",
       "text": "¡Qué ganga, es muy barato! Pago en efectivo.",
       "en": "What a bargain, it's really cheap! I'm paying in cash.",
@@ -200,7 +181,7 @@
       "section": "2. En el almacén | Owen = salesperson (dependiente) · Trip = customer (cliente)"
     },
     {
-      "n": 21,
+      "n": 19,
       "speaker": "B",
       "text": "Muchas gracias. ¡Hasta luego!",
       "en": "Thank you very much. See you later!",
@@ -208,7 +189,7 @@
       "section": "2. En el almacén | Owen = salesperson (dependiente) · Trip = customer (cliente)"
     },
     {
-      "n": 22,
+      "n": 20,
       "speaker": "A",
       "text": "Buenas tardes, señor. ¿Qué está mirando?",
       "en": "Good afternoon, sir. What are you looking at?",
@@ -216,7 +197,7 @@
       "section": "3. En la tienda de abrigos | Roles switch: Trip = salesperson (dependiente) · Owen = customer (cliente)"
     },
     {
-      "n": 23,
+      "n": 21,
       "speaker": "B",
       "text": "Estoy buscando un abrigo para el invierno.",
       "en": "I'm looking for a coat for the winter.",
@@ -226,7 +207,7 @@
       "section": "3. En la tienda de abrigos | Roles switch: Trip = salesperson (dependiente) · Owen = customer (cliente)"
     },
     {
-      "n": 24,
+      "n": 22,
       "speaker": "A",
       "text": "Este abrigo negro es muy popular, ¡hoy vendí cinco!",
       "en": "This black coat is very popular, I sold five today!",
@@ -237,7 +218,7 @@
       "section": "3. En la tienda de abrigos | Roles switch: Trip = salesperson (dependiente) · Owen = customer (cliente)"
     },
     {
-      "n": 25,
+      "n": 23,
       "speaker": "B",
       "text": "¡Me gusta! ¿Cuánto cuesta?",
       "en": "I like it! How much does it cost?",
@@ -247,7 +228,7 @@
       "section": "3. En la tienda de abrigos | Roles switch: Trip = salesperson (dependiente) · Owen = customer (cliente)"
     },
     {
-      "n": 26,
+      "n": 24,
       "speaker": "A",
       "text": "Cuesta cien dólares.",
       "en": "It costs a hundred dollars.",
@@ -255,7 +236,7 @@
       "section": "3. En la tienda de abrigos | Roles switch: Trip = salesperson (dependiente) · Owen = customer (cliente)"
     },
     {
-      "n": 27,
+      "n": 25,
       "speaker": "B",
       "text": "Es un poco caro, pero es perfecto para el invierno. ¡Lo llevo!",
       "en": "It's a little expensive, but it's perfect for the winter. I'll take it (lit. \"I take it\")!",
@@ -266,7 +247,7 @@
       "section": "3. En la tienda de abrigos | Roles switch: Trip = salesperson (dependiente) · Owen = customer (cliente)"
     },
     {
-      "n": 28,
+      "n": 26,
       "speaker": "A",
       "text": "¡Excelente! Muchas gracias, señor, ¡adiós!",
       "en": "Excellent! Thank you very much, sir, goodbye!",
@@ -274,7 +255,7 @@
       "section": "3. En la tienda de abrigos | Roles switch: Trip = salesperson (dependiente) · Owen = customer (cliente)"
     },
     {
-      "n": 29,
+      "n": 27,
       "speaker": "A",
       "text": "¡Qué bonito es tu abrigo!",
       "en": "Your coat is so nice! (lit. \"How pretty your coat is!\")",
@@ -284,7 +265,7 @@
       "section": "4. Después de comprar | Trip and Owen are friends again."
     },
     {
-      "n": 30,
+      "n": 28,
       "speaker": "B",
       "text": "¡Gracias! ¿Y tú, qué compraste?",
       "en": "Thanks! And you, what did you buy?",
@@ -292,7 +273,7 @@
       "section": "4. Después de comprar | Trip and Owen are friends again."
     },
     {
-      "n": 31,
+      "n": 29,
       "speaker": "A",
       "text": "Visité el almacén y compré una camisa y pantalones. Regateé mucho y solo pagué cuarenta y nueve dólares.",
       "en": "I visited the department store and bought a shirt and pants. I bargained a lot and only paid forty-nine dollars.",
@@ -304,7 +285,7 @@
       "section": "4. Después de comprar | Trip and Owen are friends again."
     },
     {
-      "n": 32,
+      "n": 30,
       "speaker": "B",
       "text": "¿Te gustó la camisa?",
       "en": "Did you like the shirt?",
@@ -312,7 +293,7 @@
       "section": "4. Después de comprar | Trip and Owen are friends again."
     },
     {
-      "n": 33,
+      "n": 31,
       "speaker": "A",
       "text": "Sí, me gustó mucho. ¡Era perfecto para la fiesta!",
       "en": "Yes, I liked it a lot. It was perfect for the party!",
@@ -320,7 +301,7 @@
       "section": "4. Después de comprar | Trip and Owen are friends again."
     },
     {
-      "n": 34,
+      "n": 32,
       "speaker": "B",
       "text": "¡Qué bien!",
       "en": "Nice!",
@@ -328,7 +309,7 @@
       "section": "4. Después de comprar | Trip and Owen are friends again."
     },
     {
-      "n": 35,
+      "n": 33,
       "speaker": "A",
       "text": "¡Sí! Tengo clase a las cuatro, ¡hasta mañana, Owen!",
       "en": "Yes! I have class at four, see you tomorrow, Owen!",
@@ -336,7 +317,7 @@
       "section": "4. Después de comprar | Trip and Owen are friends again."
     },
     {
-      "n": 36,
+      "n": 34,
       "speaker": "B",
       "text": "¡Chau, Trip! ¡Nos vemos!",
       "en": "Bye, Trip! See you!",

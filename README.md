@@ -13,7 +13,11 @@ computer.
 
 ## Install
 
-- **Windows 10 or 11:** put this folder at a short path outside OneDrive (for example
+- **Windows 10 or 11, easiest:** download and run
+  **[SpanishPracticeSetup.exe](https://github.com/TripWagnerClaudeCode/personal-spanish-oral/releases/latest/download/SpanishPracticeSetup.exe)** (about 1 GB, from the Releases page). It has
+  everything inside, needs no administrator rights, and gets script updates from this repo
+  each time it opens. Guide: [docs/WINDOWS.md](docs/WINDOWS.md).
+- **Windows 10 or 11, from the source files:** put this folder at a short path outside OneDrive (for example
   `C:\Users\<you>\spanish-oral`), then double-click `setup_windows.cmd` in it.
   Step-by-step guide: [docs/WINDOWS.md](docs/WINDOWS.md).
 - **Mac (Apple Silicon, macOS 14 or later):** run `./setup_mac.sh` in Terminal (it offers to
@@ -231,6 +235,8 @@ lines. `tests/test_variants.py` checks that it still covers every turn.
 | `assets/` | the app icon (`icon.png`, and `icon.ico` for Windows) |
 | `docs/` | the step-by-step install guides for Windows and Mac |
 | `tests/` | unit tests and an end-to-end simulation |
+| `latest_scripts.py` | the installed Windows app downloads the newest scripts from GitHub at start |
+| `installer/SpanishPractice.iss`, `.github/workflows/windows-installer.yml` | build and publish `SpanishPracticeSetup.exe` (Actions > windows installer > Run workflow) |
 | `.github/workflows/tests.yml` | GitHub Actions: a fresh install and a window check on Windows and macOS |
 
 ## Testing

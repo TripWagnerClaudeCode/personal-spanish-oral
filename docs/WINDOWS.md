@@ -1,7 +1,38 @@
 # Spanish Practice on Windows
 
-This guide installs the practice partner on your Windows PC. You do it once. It takes about
-15 to 30 minutes, most of it waiting for downloads. You do not need to know any programming.
+## The easy way: the installer
+
+1. Download **[SpanishPracticeSetup.exe](https://github.com/TripWagnerClaudeCode/personal-spanish-oral/releases/latest/download/SpanishPracticeSetup.exe)** (about 1 GB). It is also on this
+   project's **Releases** page on GitHub.
+2. Double-click it in your Downloads folder.
+3. If Windows says **"Windows protected your PC"**, click **More info**, then **Run anyway**.
+   Windows shows this for any downloaded program that is not signed with a paid
+   certificate. This is a small student project without one.
+4. Click **Install**. It takes a minute or two and needs no administrator password.
+   Spanish Practice opens when it is done, and it gets a **Spanish Practice** icon on your
+   Desktop and in the Start Menu.
+5. In the sidebar, under **You are**, choose **Owen (B)**. Pick the script and press
+   **Start conversation**. The first time, the app prepares your partner's voice for a
+   minute before it starts. If Windows asks whether Spanish Practice may use your
+   microphone, click **Yes**. If the microphone stays silent, see
+   [Step 3: Allow the microphone](#step-3-allow-the-microphone).
+
+**Script changes come by themselves.** Each time the app opens with internet, it gets the
+newest version of the scripts from GitHub. Offline it uses the last copy it has. You only
+need to download the installer again if you are told there is a new version of the app;
+running it again keeps your progress and settings (they are saved in
+`%LOCALAPPDATA%\Spanish Practice`).
+
+To uninstall: Settings > Apps > Installed apps > **Spanish Practice** > Uninstall.
+
+The installer needs a 64-bit Windows 10 or 11 PC and about 2 GB of free space. A headset
+with a microphone is strongly recommended (see [What you need](#what-you-need)).
+
+## The other way: install from the source files
+
+Use this if the installer does not work on your PC, or if you want to change the code.
+It installs the same app from this folder. It takes about 15 to 30 minutes, most of it
+waiting for downloads. You do not need to know any programming.
 
 ## What you need
 

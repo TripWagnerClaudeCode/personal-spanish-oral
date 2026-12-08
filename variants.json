@@ -1,0 +1,491 @@
+{
+  "las-vacaciones": {
+    "1": {
+      "variants": [
+        "¡Hola, Owen! ¿Cómo estás?",
+        "¡Buenos días, Owen! ¿Cómo te va?",
+        "¡Hola, Owen! ¿Cómo estás hoy? ¡Qué frío hace!"
+      ],
+      "keywords": ["hola", "qué tal"]
+    },
+    "2": {
+      "variants": [
+        "¡Hola, Trip! Estoy bien, ¿y tú?",
+        "¡Qué tal, Trip! Bien, gracias. ¿Cómo estás tú?",
+        "¡Hola, Trip! Muy bien, gracias. Hoy no tengo clases. ¿Y tú, cómo estás?"
+      ],
+      "keywords": ["hola", "muy bien", "y tú"]
+    },
+    "3": {
+      "variants": [
+        "Más o menos, estoy muy cansado. ¡Quiero ir de vacaciones!",
+        "Regular, tengo mucho sueño. ¡Necesito unas vacaciones!",
+        "No muy bien, tengo sueño. ¡Tengo que ir de vacaciones!",
+        "Regular, estudio mucho y tengo sueño. ¡Necesito ir de vacaciones pronto!"
+      ],
+      "keywords": ["sueño", "ir de vacaciones"]
+    },
+    "4": {
+      "variants": [
+        "Yo también. Mañana hago un viaje a Francia.",
+        "¡Yo también! Mañana voy a viajar a Francia.",
+        "Yo también. Mañana salgo de viaje para Francia.",
+        "Yo también. ¡Qué suerte! Mañana voy a hacer un viaje a Francia por una semana."
+      ],
+      "keywords": ["mañana", "hacer un viaje", "Francia"]
+    },
+    "5": {
+      "variants": [
+        "¡Qué bueno! ¿Fuiste a Francia el año pasado también?",
+        "¡Qué bien! ¿El año pasado fuiste a Francia?",
+        "¡Qué divertido! ¿Ya fuiste a Francia el año pasado?",
+        "¡Qué bien! Yo nunca fui a Francia. ¿Fuiste allí el año pasado?"
+      ],
+      "keywords": ["fuiste", "Francia", "año pasado"]
+    },
+    "6": {
+      "variants": [
+        "Sí, fui. Vi a mi primo; él vive en Francia.",
+        "Sí. Visité a mi primo que vive allí.",
+        "Sí, fui el año pasado. Mi primo vive en Francia y lo vi.",
+        "Sí, lo hice. Vi a mi primo que vive en París. ¡Es una ciudad muy bonita!"
+      ],
+      "keywords": ["vi", "primo", "vive"]
+    },
+    "7": {
+      "variants": [
+        "¿Con quién vas a viajar?",
+        "¿Y con quién vas a Francia?",
+        "¿Viajas solo o con tu familia?",
+        "¡Qué bien! ¿Y con quién viajas este año?"
+      ],
+      "keywords": ["quién", "viajas"]
+    },
+    "8": {
+      "variants": [
+        "Voy con mis padres, mis abuelos y mi hermano.",
+        "Con mi familia: mis padres, mis abuelos y mi hermano.",
+        "Viajo con mis padres, mis abuelos y mi hermano menor. ¡Somos seis personas!"
+      ],
+      "keywords": ["padres", "abuelos", "hermano"]
+    },
+    "9": {
+      "variants": [
+        "¿Y cómo viajan ustedes?",
+        "¿Cómo van a llegar ustedes?",
+        "¡Qué familia tan grande! ¿Y cómo van ustedes?"
+      ],
+      "keywords": ["cómo", "van"]
+    },
+    "10": {
+      "variants": [
+        "Primero tomamos el autobús al aeropuerto. Ya tengo el pasaje de ida y vuelta.",
+        "Vamos al aeropuerto en autobús. Tengo mi pasaje de ida y vuelta.",
+        "Primero vamos en autobús al aeropuerto y después en avión. Yo tengo el pasaje de ida y vuelta."
+      ],
+      "keywords": ["en autobús", "aeropuerto", "pasaje de ida y vuelta"]
+    },
+    "11": {
+      "variants": [
+        "¿Tienes tu pasaporte? ¡El inspector de aduanas lo necesita!",
+        "¿Y el pasaporte? ¡Es necesario para el inspector de aduanas!",
+        "¿Y tu pasaporte? No lo olvides, ¡el inspector de aduanas siempre lo pide!"
+      ],
+      "keywords": ["pasaporte", "inspector de aduanas"]
+    },
+    "12": {
+      "variants": [
+        "Sí, es verdad. Tengo mi pasaporte. ¿Y tú, adónde vas de vacaciones?",
+        "Tienes razón, ya tengo mi pasaporte. ¿Adónde vas tú para estar de vacaciones?",
+        "Sí, tienes razón. Mi pasaporte está en mi mochila. ¿Y tú, adónde vas para estar de vacaciones?"
+      ],
+      "keywords": ["pasaporte", "adónde", "estar de vacaciones"]
+    },
+    "13": {
+      "variants": [
+        "Mi familia y yo vamos al campo en Maine. Vamos a acampar y jugar a las cartas en el bosque.",
+        "Voy con mi familia al campo en Maine. Allí acampamos y jugamos a las cartas en el bosque.",
+        "Voy al campo en Maine con mi familia. Vamos a acampar, pescar y jugar a las cartas en el bosque."
+      ],
+      "keywords": ["campo", "Maine", "acampar", "jugar a las cartas", "bosque"]
+    },
+    "14": {
+      "variants": [
+        "¡Qué bien! ¿Y cómo es el paisaje allí?",
+        "¡Qué divertido! ¿Qué tal es el paisaje?",
+        "¡Qué divertido! ¿Cómo es el paisaje en Maine?"
+      ],
+      "keywords": ["divertido", "paisaje"]
+    },
+    "15": {
+      "variants": [
+        "¡Es muy bonito! Hay un lago grande y montañas.",
+        "¡Precioso! Tiene montañas y un lago muy grande.",
+        "¡Muy bonito! Hay montañas, muchos árboles y un lago grande."
+      ],
+      "keywords": ["bonito", "montañas", "lago grande"]
+    },
+    "16": {
+      "variants": [
+        "¡Qué bien! Me gustan mucho las montañas porque puedo esquiar. ¿Y cómo van ustedes?",
+        "¡Muy bien! Me encantan las montañas, ¡puedo esquiar! ¿Cómo llegan ustedes a Maine?",
+        "¡Muy bien! Me encantan las montañas porque puedo esquiar en el invierno. ¿Y cómo viajan ustedes? ¿Está lejos?"
+      ],
+      "keywords": ["montañas", "esquiar", "cómo", "viajan"]
+    },
+    "17": {
+      "variants": [
+        "Vamos en carro. ¿Y dónde duermen ustedes en Francia?",
+        "Viajamos en auto. ¿Dónde se quedan ustedes en Francia?",
+        "Vamos en auto, son cinco horas. ¿Y dónde duermen ustedes en Francia?"
+      ],
+      "keywords": ["en auto", "dónde duermen", "Francia"]
+    },
+    "18": {
+      "variants": [
+        "Mi mamá siempre reserva un hotel. Tenemos una habitación doble en el segundo piso. ¿Y qué hacen ustedes allí?",
+        "Siempre dormimos en un hotel; mi mamá confirma la reservación. Tenemos una habitación doble en el segundo piso. ¿Qué van a hacer ustedes en Maine?",
+        "Mi mamá siempre confirma una reservación en un hotel. Tenemos una habitación doble en el segundo piso, con vista a la ciudad. ¿Qué hacen ustedes allí?"
+      ],
+      "keywords": ["confirma una reservación", "hotel", "habitación doble", "segundo piso"]
+    },
+    "19": {
+      "variants": [
+        "El primer día hacemos una excursión. Luego escalamos montañas y nadamos en el lago. ¿Ya estás haciendo las maletas?",
+        "Vamos de excursión el primer día, y después escalamos montañas y nadamos en el lago. ¿Estás preparando las maletas?",
+        "El primer día vamos de excursión. Después escalamos montañas y nadamos en el lago, ¡si no hace frío! ¿Estás haciendo las maletas?"
+      ],
+      "keywords": ["primer", "excursión", "escalamos montañas", "nadamos", "maletas"]
+    },
+    "20": {
+      "variants": [
+        "Sí, empiezo ahora. Luego me voy a dormir.",
+        "Sí, estoy empezando ahora mismo. Después me acuesto.",
+        "Sí, estoy empezando ahora. ¡Tengo mucha ropa! Después me voy a la cama."
+      ],
+      "keywords": ["empezando", "cama"]
+    },
+    "21": {
+      "variants": [
+        "¿A qué hora sales?",
+        "¿Cuándo sales mañana?",
+        "¿A qué hora te vas mañana? ¿Muy temprano?"
+      ],
+      "keywords": ["qué hora", "vas"]
+    },
+    "22": {
+      "variants": [
+        "Me voy a las siete de la mañana. Tengo prisa porque necesito dormir.",
+        "A las siete de la mañana. Necesito dormir, así que tengo prisa.",
+        "Salgo a las siete de la mañana, muy temprano. Tengo prisa porque tengo que dormir."
+      ],
+      "keywords": ["siete", "mañana", "prisa", "dormir"]
+    },
+    "23": {
+      "variants": [
+        "¡Que duermas bien, Owen! ¡Hasta pronto!",
+        "¡Buenas noches, Owen! ¡Nos vemos!",
+        "¡Buenas noches, Owen! ¡Buen viaje y hasta luego!"
+      ],
+      "keywords": ["buenas noches", "hasta luego"]
+    },
+    "24": {
+      "variants": [
+        "¡Gracias, Trip! ¡Hasta mi regreso!",
+        "¡Muchas gracias, Trip! Nos vemos cuando vuelva.",
+        "¡Gracias, Trip! ¡Diviértete en Maine! ¡Nos vemos cuando regrese!"
+      ],
+      "keywords": ["gracias", "nos vemos", "regrese"]
+    }
+  },
+  "de-compras": {
+    "1": {
+      "variants": [
+        "¡Hola, Owen! ¿Cómo estás?",
+        "¡Buenas tardes, Owen! ¿Cómo te va?",
+        "¡Hola, Owen! ¿Qué tal? ¡Hay mucha gente en el centro comercial hoy!"
+      ],
+      "keywords": ["hola", "qué tal"]
+    },
+    "2": {
+      "variants": [
+        "Muy bien, gracias. ¿Qué buscas hoy?",
+        "Bien, gracias. ¿Qué necesitas comprar hoy?",
+        "Bien, gracias. ¡Me encanta ir de compras! ¿Qué estás buscando hoy?"
+      ],
+      "keywords": ["bien", "gracias", "buscando"]
+    },
+    "3": {
+      "variants": [
+        "Busco una camisa y unos pantalones para la fiesta de mi hermana. ¿Y tú?",
+        "Necesito comprar una camisa y pantalones para la fiesta de mi hermana. ¿Qué necesitas tú?",
+        "Necesito una camisa y unos pantalones para la fiesta de cumpleaños de mi hermana. Es el sábado. ¿Y tú?"
+      ],
+      "keywords": ["camisa", "pantalones", "fiesta", "hermana"]
+    },
+    "4": {
+      "variants": [
+        "Yo busco un abrigo porque siempre hace frío en Vermont. ¿A dónde vas tú?",
+        "Necesito un abrigo; en Vermont siempre hace frío. ¿Y tú, a dónde vas?",
+        "Yo necesito un abrigo porque en Vermont siempre hace frío, ¡hay mucha nieve! ¿A dónde vas?"
+      ],
+      "keywords": ["abrigo", "Vermont", "frío", "dónde"]
+    },
+    "5": {
+      "variants": [
+        "Al almacén, porque hoy hay una rebaja.",
+        "Voy al almacén, que hoy tiene una rebaja.",
+        "Al almacén, porque hoy tienen una rebaja grande. ¡Necesito ahorrar!"
+      ],
+      "keywords": ["almacén", "rebaja"]
+    },
+    "6": {
+      "variants": [
+        "¡Qué buena idea! Ahora tengo que ir a la tienda de abrigos. ¡Hasta pronto!",
+        "¡Buena idea! Yo voy a la tienda de abrigos ahora. ¡Nos vemos pronto!",
+        "¡Buena idea! Tengo que ir a la tienda de abrigos ahora, antes de que cierre. ¡Hasta pronto!"
+      ],
+      "keywords": ["buena idea", "tienda de abrigos", "hasta pronto"]
+    },
+    "7": {
+      "variants": [
+        "Buenas tardes. ¿Puedo ayudarle?",
+        "Buenas tardes, señor. ¿Qué necesita?",
+        "Buenas tardes. Bienvenido a la tienda. ¿En qué le puedo ayudar?"
+      ],
+      "keywords": ["buenas tardes", "ayudar"]
+    },
+    "8": {
+      "variants": [
+        "Busco una camisa para una fiesta. ¿Qué me recomienda usted?",
+        "Necesito una camisa para una fiesta. ¿Cuál me recomienda?",
+        "Estoy buscando una camisa elegante para la fiesta de mi hermana. ¿Qué me recomienda?"
+      ],
+      "keywords": ["camisa", "fiesta", "recomienda"]
+    },
+    "9": {
+      "variants": [
+        "Le recomiendo estas camisas; son muy populares este año. ¿Qué talla usa usted?",
+        "Estas camisas son muy populares este año. ¿Qué talla usa?",
+        "Le recomiendo estas camisas porque son muy populares este año, y son de algodón. ¿Qué talla usa?"
+      ],
+      "keywords": ["recomiendo", "camisas", "populares", "talla usa"]
+    },
+    "10": {
+      "variants": [
+        "Talla mediana. ¿En qué colores las tienen?",
+        "Uso la mediana. ¿Qué colores tienen?",
+        "Mediana, por favor. ¿De qué colores las tienen? Me gusta mucho el azul."
+      ],
+      "keywords": ["mediana", "colores"]
+    },
+    "11": {
+      "variants": [
+        "Las tenemos en blanco y en azul. La azul hace juego con estos pantalones negros.",
+        "En blanco y azul. La camisa azul hace juego con estos pantalones negros.",
+        "En blanco y en azul. La azul hace juego con estos pantalones negros, y los pantalones también están en rebaja."
+      ],
+      "keywords": ["blanco", "azul", "hace juego con", "pantalones negros"]
+    },
+    "12": {
+      "variants": [
+        "¿Cuánto cuestan los pantalones y la camisa?",
+        "¿Qué precio tienen la camisa y los pantalones?",
+        "¡Me gustan! ¿Cuánto cuestan la camisa y los pantalones?"
+      ],
+      "keywords": ["cuestan", "camisa", "pantalones"]
+    },
+    "13": {
+      "variants": [
+        "La camisa cuesta treinta dólares, y los pantalones cuestan cuarenta.",
+        "Los pantalones cuestan cuarenta dólares y la camisa, treinta.",
+        "La camisa cuesta treinta dólares y los pantalones, cuarenta. Es un buen precio."
+      ],
+      "keywords": ["camisa", "cuesta", "treinta", "cuarenta"]
+    },
+    "14": {
+      "variants": [
+        "¿Me puedo probar las dos cosas?",
+        "¿Puedo probarme la camisa y los pantalones?",
+        "¿Puedo probarme las dos cosas? ¿Dónde está el probador?"
+      ],
+      "keywords": ["probarme", "dos cosas"]
+    },
+    "15": {
+      "variants": [
+        "¡Por supuesto! El probador está al lado de la caja.",
+        "¡Claro que sí! El probador está junto a la caja.",
+        "¡Claro! El probador está al lado de la caja, a la derecha."
+      ],
+      "keywords": ["claro", "probador", "caja"]
+    },
+    "16": {
+      "variants": [
+        "La camisa me gusta; es muy cómoda y está de moda. Pero los pantalones son demasiado largos.",
+        "Me gusta mucho la camisa, es cómoda y moderna. Pero los pantalones me quedan muy largos.",
+        "Me gusta la camisa, es muy cómoda y está de moda. Pero los pantalones son muy largos. ¿Tiene otros?"
+      ],
+      "keywords": ["camisa", "cómoda", "de moda", "pantalones", "largos"]
+    },
+    "17": {
+      "variants": [
+        "Aquí tiene otros más cortos.",
+        "Tome, estos pantalones son más cortos.",
+        "Aquí tiene unos más cortos. Son del mismo color."
+      ],
+      "keywords": ["cortos"]
+    },
+    "18": {
+      "variants": [
+        "¡Estos sí son mi talla! Compro las dos cosas. ¿Cuánto es todo?",
+        "¡Perfecto, estos me quedan bien! Me llevo las dos cosas. ¿Cuánto es en total?",
+        "¡Estos sí son de mi talla! Compro la camisa y los pantalones. ¿Cuánto es todo?"
+      ],
+      "keywords": ["talla", "compro", "cuánto es todo"]
+    },
+    "19": {
+      "variants": [
+        "Son setenta dólares en total, pero con la rebaja son solo cuarenta y nueve.",
+        "Todo cuesta setenta dólares, pero con la rebaja cuesta cuarenta y nueve.",
+        "Son setenta dólares, pero hoy hay rebaja, así que son cuarenta y nueve. ¿Cómo va a pagar?"
+      ],
+      "keywords": ["setenta", "rebaja", "cuarenta y nueve"]
+    },
+    "20": {
+      "variants": [
+        "¡Qué ganga, qué barato! Pago en efectivo.",
+        "¡Es una ganga, muy barato! Voy a pagar en efectivo.",
+        "¡Qué ganga! Es muy barato. Pago en efectivo, aquí tiene."
+      ],
+      "keywords": ["ganga", "barato", "pago", "efectivo"]
+    },
+    "21": {
+      "variants": [
+        "Gracias. ¡Hasta pronto!",
+        "Muchas gracias. ¡Adiós!",
+        "Muchas gracias. ¡Disfrute la fiesta! ¡Hasta luego!"
+      ],
+      "keywords": ["gracias", "hasta luego"]
+    },
+    "22": {
+      "variants": [
+        "Buenas tardes, señor. ¿Qué busca?",
+        "Buenas tardes. ¿En qué le puedo ayudar, señor?",
+        "Buenas tardes, señor. ¿Qué está mirando? Hoy tenemos muchas cosas nuevas."
+      ],
+      "keywords": ["buenas tardes", "señor", "mirando"]
+    },
+    "23": {
+      "variants": [
+        "Busco un abrigo para el invierno.",
+        "Necesito un abrigo para el invierno.",
+        "Estoy buscando un abrigo para el invierno. En Vermont hace mucho frío."
+      ],
+      "keywords": ["buscando", "abrigo", "invierno"]
+    },
+    "24": {
+      "variants": [
+        "Este abrigo negro es muy popular. ¡Vendí cinco hoy!",
+        "Le recomiendo este abrigo negro, es muy popular. ¡Hoy vendí cinco!",
+        "Este abrigo negro es muy popular, ¡hoy vendí cinco! También es muy cómodo."
+      ],
+      "keywords": ["abrigo negro", "popular", "vendí", "cinco"]
+    },
+    "25": {
+      "variants": [
+        "¡Me gusta mucho! ¿Cuánto es?",
+        "¡Qué bonito! ¿Qué precio tiene?",
+        "¡Me gusta! ¿Puedo probármelo? ¿Y cuánto cuesta?"
+      ],
+      "keywords": ["gusta", "cuánto cuesta"]
+    },
+    "26": {
+      "variants": [
+        "Son cien dólares.",
+        "Su precio es cien dólares.",
+        "Cuesta cien dólares, pero es de muy buena calidad."
+      ],
+      "keywords": ["cien", "dólares"]
+    },
+    "27": {
+      "variants": [
+        "Es un poco caro, pero es perfecto para el invierno. ¡Me lo llevo!",
+        "Es algo caro, pero es ideal para el invierno. ¡Lo compro!",
+        "Es un poco caro, pero en Vermont necesito un abrigo bueno. ¡Lo llevo!"
+      ],
+      "keywords": ["caro", "perfecto", "invierno", "llevo"]
+    },
+    "28": {
+      "variants": [
+        "¡Excelente! Muchas gracias, señor. ¡Hasta luego!",
+        "¡Muy bien! Gracias, señor. ¡Adiós!",
+        "¡Excelente! Muchas gracias, señor. ¡Que tenga un buen día!"
+      ],
+      "keywords": ["excelente", "gracias", "adiós"]
+    },
+    "29": {
+      "variants": [
+        "¡Tu abrigo es muy bonito!",
+        "¡Me gusta mucho tu abrigo!",
+        "¡Qué bonito es tu abrigo! ¿Es nuevo?"
+      ],
+      "keywords": ["bonito", "abrigo"]
+    },
+    "30": {
+      "variants": [
+        "¡Gracias! ¿Y qué compraste tú?",
+        "¡Muchas gracias! ¿Compraste algo tú?",
+        "¡Gracias! Es nuevo. ¿Y tú, qué compraste?"
+      ],
+      "keywords": ["gracias", "compraste"]
+    },
+    "31": {
+      "variants": [
+        "Fui al almacén y compré una camisa y pantalones. Regateé mucho y pagué solo cuarenta y nueve dólares.",
+        "Compré una camisa y pantalones en el almacén. Regateé mucho, ¡y solo pagué cuarenta y nueve dólares!",
+        "Visité el almacén con mi hermana y compré una camisa y pantalones. Regateé mucho y solo pagué cuarenta y nueve dólares."
+      ],
+      "keywords": ["almacén", "camisa", "pantalones", "regateé", "pagué", "cuarenta y nueve"]
+    },
+    "32": {
+      "variants": [
+        "¿Y la camisa, te gustó?",
+        "¿Te gustó la camisa que compraste?",
+        "¡Qué barato! ¿Te gustó la camisa?"
+      ],
+      "keywords": ["gustó", "camisa"]
+    },
+    "33": {
+      "variants": [
+        "Sí, me gustó muchísimo. ¡Era perfecto para la fiesta!",
+        "¡Sí, mucho! Era perfecto para la fiesta.",
+        "Sí, me gustó mucho. ¡Era perfecto para la fiesta de mi hermana!"
+      ],
+      "keywords": ["gustó", "perfecto", "fiesta"]
+    },
+    "34": {
+      "variants": [
+        "¡Qué bueno!",
+        "¡Muy bien!",
+        "¡Qué bien! Me alegro mucho."
+      ],
+      "keywords": ["qué bien"]
+    },
+    "35": {
+      "variants": [
+        "¡Sí! Tengo clase a las cuatro. ¡Nos vemos mañana, Owen!",
+        "¡Sí! Ahora tengo que ir a mi clase de las cuatro. ¡Hasta mañana, Owen!",
+        "¡Sí! Bueno, tengo clase a las cuatro y ya son las tres y media. ¡Hasta mañana, Owen!"
+      ],
+      "keywords": ["clase", "cuatro", "hasta mañana"]
+    },
+    "36": {
+      "variants": [
+        "¡Adiós, Trip! ¡Hasta mañana!",
+        "¡Chao, Trip! ¡Nos vemos pronto!",
+        "¡Chau, Trip! ¡Buena suerte en tu clase! ¡Nos vemos!"
+      ],
+      "keywords": ["chau", "nos vemos"]
+    }
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "title": "Las vacaciones",
+  "slug": "las-vacaciones",
+  "notes": [
+    "A = Trip · B = Owen. Swap in real family details. Only the 20 Ch. 5 vocab words (pp. 152/154) are",
+    "in bold . Estimated length: about 2 minutes."
+  ],
+  "turns": [
+    {
+      "n": 1,
+      "speaker": "A",
+      "text": "¡Hola, Owen! ¿Qué tal?",
+      "en": "Hi, Owen! How's it going?",
+      "vocab": [],
+      "section": null
+    },
+    {
+      "n": 2,
+      "speaker": "B",
+      "text": "¡Hola, Trip! Muy bien, ¿y tú?",
+      "en": "Hi, Trip! Very well, and you?",
+      "vocab": [],
+      "section": null
+    },
+    {
+      "n": 3,
+      "speaker": "A",
+      "text": "Regular, tengo mucho sueño. ¡Necesito ir de vacaciones!",
+      "en": "So-so, I'm very sleepy (lit. \"I have a lot of sleep\"). I need to go on vacation!",
+      "vocab": [
+        "ir de vacaciones"
+      ],
+      "section": null
+    },
+    {
+      "n": 4,
+      "speaker": "B",
+      "text": "Yo también. Mañana voy a hacer un viaje a Francia.",
+      "en": "Me too. Tomorrow I'm going to take (lit. \"make\") a trip to France.",
+      "vocab": [
+        "hacer un viaje"
+      ],
+      "section": null
+    },
+    {
+      "n": 5,
+      "speaker": "A",
+      "text": "¡Qué bien! ¿Fuiste a Francia el año pasado?",
+      "en": "How nice! Did you go to France last year?",
+      "vocab": [],
+      "section": null
+    },
+    {
+      "n": 6,
+      "speaker": "B",
+      "text": "Sí, lo hice. Vi a mi primo que vive en Francia.",
+      "en": "Yes, I did. I saw my cousin who lives in France",
+      "vocab": [],
+      "section": null
+    },
+    {
+      "n": 7,
+      "speaker": "A",
+      "text": "Con quién viajas?",
+      "en": "Who are you travelling with?",
+      "vocab": [],
+      "section": null
+    },
+    {
+      "n": 8,
+      "speaker": "B",
+      "text": "Viajo con mis padres, mis abuelos y mi hermano.",
+      "en": "With my parents, my grandparents, and my brother.",
+      "vocab": [],
+      "section": null
+    },
+    {
+      "n": 9,
+      "speaker": "A",
+      "text": "¿Y cómo van ustedes?",
+      "en": "And how are you all going?",
+      "vocab": [],
+      "section": null
+    },
+    {
+      "n": 10,
+      "speaker": "B",
+      "text": "Primero vamos en autobús al aeropuerto. Yo tengo el pasaje de ida y vuelta.",
+      "en": "First we go by bus to the airport. I already have the round-trip ticket.",
+      "vocab": [
+        "en autobús",
+        "pasaje de ida y vuelta"
+      ],
+      "section": null
+    },
+    {
+      "n": 11,
+      "speaker": "A",
+      "text": "¿Y tu pasaporte? ¡Es importante para el inspector de aduanas!",
+      "en": "And your passport? It's important for the customs inspector!",
+      "vocab": [
+        "pasaporte",
+        "inspector de aduanas"
+      ],
+      "section": null
+    },
+    {
+      "n": 12,
+      "speaker": "B",
+      "text": "Sí, tienes razón. Yo tengo mi pasaporte. ¿Y tú, adónde vas para estar de vacaciones?",
+      "en": "Yes, you're right (lit. \"you have reason\"). I have my passport. And you, where do you go to be on vacation?",
+      "vocab": [
+        "estar de vacaciones"
+      ],
+      "section": null
+    },
+    {
+      "n": 13,
+      "speaker": "A",
+      "text": "Voy al campo en Maine con mi familia. Vamos a acampar y jugar a las cartas en el bosque.",
+      "en": "I go to the countryside in Maine with my family. We're going to camp and play cards in the forest.",
+      "vocab": [
+        "campo",
+        "acampar",
+        "jugar a las cartas"
+      ],
+      "section": null
+    },
+    {
+      "n": 14,
+      "speaker": "B",
+      "text": "¡Qué divertido! ¿Cómo es el paisaje?",
+      "en": "What's the landscape like? (lit. \"How is the landscape?\")",
+      "vocab": [
+        "paisaje"
+      ],
+      "section": null
+    },
+    {
+      "n": 15,
+      "speaker": "A",
+      "text": "¡Muy bonito! Hay montañas y un lago grande.",
+      "en": "Very pretty! There are mountains and a big lake.",
+      "vocab": [
+        "lago"
+      ],
+      "section": null
+    },
+    {
+      "n": 16,
+      "speaker": "B",
+      "text": "¡Muy bien! Me encantan las montañas porque puedo esquiar. ¿Y cómo viajan ustedes?",
+      "en": "Very good! I love the mountains because I can ski. And how do you all travel?",
+      "vocab": [],
+      "section": null
+    },
+    {
+      "n": 17,
+      "speaker": "A",
+      "text": "Vamos en auto. ¿Dónde duermen ustedes en Francia?",
+      "en": "We go by car. Where do you all sleep in France?",
+      "vocab": [
+        "en auto"
+      ],
+      "section": null
+    },
+    {
+      "n": 18,
+      "speaker": "B",
+      "text": "Mi mamá siempre confirma una reservación en un hotel. Tenemos una habitación doble en el segundo piso. ¿Qué hacen ustedes allí?",
+      "en": "My mom always confirms a reservation at a hotel. We have a double room on the second floor. What do you all do there?",
+      "vocab": [
+        "confirma una reservación",
+        "habitación doble",
+        "segundo piso"
+      ],
+      "section": null
+    },
+    {
+      "n": 19,
+      "speaker": "A",
+      "text": "El primer día vamos de excursión. Después, escalamos montañas y nadamos en el lago. ¿Estás haciendo las maletas?",
+      "en": "The first day we go on a hike. Afterward, we climb mountains and we swim in the lake. Are you packing your suitcases?",
+      "vocab": [
+        "primer"
+      ],
+      "section": null
+    },
+    {
+      "n": 20,
+      "speaker": "B",
+      "text": "Si, estoy empezando ahora. Después me voy a la cama.",
+      "en": "Yes I am starting now. Afterwards, I go to bed.",
+      "vocab": [],
+      "section": null
+    },
+    {
+      "n": 21,
+      "speaker": "A",
+      "text": "¿A qué hora te vas?",
+      "en": "What time do you leave?",
+      "vocab": [],
+      "section": null
+    },
+    {
+      "n": 22,
+      "speaker": "B",
+      "text": "Salgo a las siete de la mañana. Tengo prisa porque necesito dormir.",
+      "en": "I leave at 7 in the morning. I have to hurry because I need sleep",
+      "vocab": [],
+      "section": null
+    },
+    {
+      "n": 23,
+      "speaker": "A",
+      "text": "¡Buenas noches, Owen! ¡Hasta luego!",
+      "en": "Goodnight, Owen! See you soon (lit. \"Until soon\")!",
+      "vocab": [],
+      "section": null
+    },
+    {
+      "n": 24,
+      "speaker": "B",
+      "text": "¡Gracias, Trip! ¡Nos vemos cuando regrese!",
+      "en": "Thanks, Trip! See you when I return!",
+      "vocab": [],
+      "section": null
+    }
+  ]
+}

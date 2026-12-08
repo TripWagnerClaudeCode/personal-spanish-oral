@@ -1,0 +1,307 @@
+# Proves a fresh install works the way the README tells people to do it:
+#   Windows: Code > Download ZIP, Extract All, double-click setup_windows.cmd,
+#            then the "Spanish Practice" shortcut.
+#   macOS (Apple Silicon): ./setup_mac.sh, then "Spanish Practice.command".
+# Nothing here plays sound or needs a microphone (the tests use a simulated mic).
+#
+# Billing: on a private repo, Windows minutes count 2x and macOS minutes 10x
+# against the free allowance, so the macOS job runs there only when started
+# by hand (Actions > tests > Run workflow). On a public repo both run on
+# every push and pull request, free.
+
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The two Kokoro files; setup_windows.ps1 and setup_mac.sh must pin the same hashes.
+  KOKORO_SHA256: 7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5
+  VOICES_SHA256: bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d
+
+jobs:
+  windows:
+    name: Windows install (setup_windows.cmd)
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        # Where the next steps extract the ZIP (a folder name with a space).
+        working-directory: Spanish Oral
+    steps:
+      - name: Make the runner look like a home PC
+        working-directory: ${{ github.workspace }}
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          # Windows 10/11 default: .ps1 scripts may not run, so the installer
+          # must start Windows PowerShell with -ExecutionPolicy Bypass.
+          powershell -NoProfile -Command "Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Restricted -Force"
+          powershell -NoProfile -Command "Get-ExecutionPolicy -List | Out-String"
+          $effective = (powershell -NoProfile -Command "(Get-ExecutionPolicy).ToString()" | Out-String).Trim()
+          if ($effective -ne 'Restricted') { Write-Host "::warning::Windows PowerShell's execution policy is '$effective', not Restricted, so this run does not prove -ExecutionPolicy Bypass is needed and works." }
+          foreach ($f in 'Desktop', 'Programs') {
+            $p = [Environment]::GetFolderPath([Environment+SpecialFolder]$f, [Environment+SpecialFolderOption]::Create)
+            Write-Host "$f folder: $p"
+          }
+          $uv = Get-Command uv -ErrorAction SilentlyContinue
+          if ($uv) { Write-Host "::warning::uv is already installed on this runner ($($uv.Source)), so the installer's uv download is not exercised." }
+          else { Write-Host "uv is not installed: setup_windows.cmd has to install it." }
+          exit 0
+
+      # Only used if GitHub's ZIP cannot be downloaded (next step).
+      - uses: actions/checkout@v6
+        with:
+          path: _checkout
+          persist-credentials: false
+
+      - name: Get the files like a home PC does (Download ZIP, Extract All)
+        working-directory: ${{ github.workspace }}
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $zip = Join-Path $env:RUNNER_TEMP 'download.zip'
+          # The same archive as the Code > Download ZIP button: GitHub makes both
+          # with git archive, which applies .gitattributes (CRLF for *.cmd, *.ps1).
+          $url = "$env:GITHUB_API_URL/repos/$env:GITHUB_REPOSITORY/zipball/$env:GITHUB_SHA"
+          try {
+            Invoke-WebRequest -Uri $url -OutFile $zip -Headers @{ Authorization = "Bearer $env:GH_TOKEN" } -MaximumRetryCount 3 -RetryIntervalSec 5
+            Write-Host "Downloaded GitHub's ZIP of $env:GITHUB_SHA"
+          } catch {
+            Write-Host "::warning::Could not download GitHub's ZIP ($($_.Exception.Message)); making the same ZIP with git archive instead."
+            git -C _checkout -c core.autocrlf=false -c core.eol=lf archive --format=zip --prefix=download/ -o $zip HEAD
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
+          # The browser marks the download as from the internet (mark of the web),
+          # and Explorer's "Extract All" copies that mark onto every extracted file.
+          $motw = "[ZoneTransfer]`r`nZoneId=3`r`nHostUrl=https://github.com/"
+          Set-Content -LiteralPath $zip -Stream Zone.Identifier -Value $motw
+          $unzipped = Join-Path $env:GITHUB_WORKSPACE '_unzipped'
+          Expand-Archive -LiteralPath $zip -DestinationPath $unzipped -Force
+          $top = @(Get-ChildItem -LiteralPath $unzipped -Force)
+          $src = if ($top.Count -eq 1 -and $top[0].PSIsContainer) { $top[0].FullName } else { $unzipped }
+          # A folder name with a space, to catch unquoted paths in the installer
+          # and in the shortcut.
+          $dest = Join-Path $env:GITHUB_WORKSPACE 'Spanish Oral'
+          Move-Item -LiteralPath $src -Destination $dest
+          $files = @(Get-ChildItem -LiteralPath $dest -Recurse -File -Force)
+          foreach ($f in $files) { Set-Content -LiteralPath $f.FullName -Stream Zone.Identifier -Value $motw }
+          Write-Host "Extracted $($files.Count) files into '$dest', each marked as downloaded (ZoneId=3)."
+          if (Test-Path -LiteralPath (Join-Path $dest '.git')) { Write-Host '::error::the ZIP has a .git folder'; exit 1 }
+          # cmd.exe misreads batch files with LF-only line endings, and Windows
+          # PowerShell 5.1 reads a .ps1 without a BOM as ANSI: CRLF and ASCII only.
+          $bad = 0
+          foreach ($name in 'setup_windows.cmd', 'setup_windows.ps1', 'practice.cmd') {
+            $text = [Text.Encoding]::Latin1.GetString([IO.File]::ReadAllBytes((Join-Path $dest $name)))
+            $crlf = [regex]::Matches($text, "`r`n").Count
+            $lfOnly = [regex]::Matches($text, "(?<!`r)`n").Count
+            $nonAscii = [regex]::Matches($text, '[^\x00-\x7F]').Count
+            Write-Host "$name in the ZIP: $crlf CRLF line ends, $lfOnly LF-only, $nonAscii non-ASCII characters"
+            if ($lfOnly -or -not $crlf) { Write-Host "::error::$name in the ZIP does not have CRLF line endings (.gitattributes)"; $bad++ }
+            if ($nonAscii) { Write-Host "::error::$name has non-ASCII characters"; $bad++ }
+          }
+          if ($bad) { exit 1 }
+          exit 0
+
+      - name: Install by running setup_windows.cmd (from another folder)
+        working-directory: ${{ github.workspace }}
+        shell: cmd
+        # CI=true is set by Actions, so the script does not pause at the end.
+        run: |
+          call "Spanish Oral\setup_windows.cmd"
+          echo setup_windows.cmd finished with exit code %ERRORLEVEL%
+          exit /b %ERRORLEVEL%
+
+      - name: Check the install
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $repo = (Get-Location).Path
+          $script:bad = 0
+          function Check([bool]$ok, [string]$what) {
+            if ($ok) { Write-Host "PASS  $what" } else { Write-Host "::error::$what"; $script:bad++ }
+          }
+
+          Check (Test-Path -LiteralPath '.venv\Scripts\python.exe') '.venv\Scripts\python.exe exists'
+          Check (Test-Path -LiteralPath '.venv\Scripts\pythonw.exe') '.venv\Scripts\pythonw.exe exists'
+          & .venv\Scripts\python.exe -c "import sys, tkinter; print(sys.version, 'Tk', tkinter.TkVersion); sys.exit(sys.version_info[:2] != (3, 12))"
+          Check ($LASTEXITCODE -eq 0) 'the venv is Python 3.12 with tkinter'
+
+          foreach ($m in @(@('kokoro-v1.0.onnx', $env:KOKORO_SHA256), @('voices-v1.0.bin', $env:VOICES_SHA256))) {
+            $p = Join-Path 'models' $m[0]
+            $ok = (Test-Path -LiteralPath $p) -and ((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ieq $m[1])
+            Check $ok "models\$($m[0]) is there and matches its SHA-256"
+          }
+          Check (-not (Get-ChildItem -LiteralPath 'models' -Filter '*.part' -ErrorAction SilentlyContinue)) 'no half-downloaded *.part files in models\'
+          foreach ($s in 'setup_windows.ps1', 'setup_mac.sh') {
+            foreach ($h in $env:KOKORO_SHA256, $env:VOICES_SHA256) {
+              Check (Select-String -LiteralPath $s -SimpleMatch -Pattern $h -Quiet) "$s pins $($h.Substring(0, 12))..."
+            }
+          }
+
+          # The Whisper model must already be on disk: no internet needed after setup.
+          $env:HF_HUB_OFFLINE = '1'
+          & .venv\Scripts\python.exe -c "from faster_whisper import WhisperModel; WhisperModel('small', device='cpu', compute_type='int8'); print('Whisper small loads offline')"
+          Check ($LASTEXITCODE -eq 0) 'Whisper "small" was downloaded during setup'
+          Remove-Item Env:HF_HUB_OFFLINE
+
+          Check (Test-Path -LiteralPath 'assets\icon.ico') 'assets\icon.ico exists'
+          $sh = New-Object -ComObject WScript.Shell
+          $pythonw = Join-Path $repo '.venv\Scripts\pythonw.exe'
+          $desktop = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Spanish Practice.lnk'
+          $startMenu = Get-ChildItem -LiteralPath ([Environment]::GetFolderPath('Programs')) -Recurse -Filter 'Spanish Practice.lnk' -ErrorAction SilentlyContinue | Select-Object -First 1
+          $links = [ordered]@{
+            'Desktop'    = $(if (Test-Path -LiteralPath $desktop) { $desktop } else { $null })
+            'Start Menu' = $(if ($startMenu) { $startMenu.FullName } else { $null })
+          }
+          foreach ($where in $links.Keys) {
+            $path = $links[$where]
+            Check ($null -ne $path) "$where has a 'Spanish Practice' shortcut"
+            if (-not $path) { continue }
+            $l = $sh.CreateShortcut($path)
+            Write-Host "      $path"
+            Write-Host "      target=[$($l.TargetPath)] args=[$($l.Arguments)] start in=[$($l.WorkingDirectory)] icon=[$($l.IconLocation)]"
+            Check ($l.TargetPath -ieq $pythonw) "$where shortcut runs .venv\Scripts\pythonw.exe"
+            Check ($l.Arguments -match 'gui\.py') "$where shortcut opens gui.py"
+            Check ($l.WorkingDirectory.TrimEnd('\') -ieq $repo.TrimEnd('\')) "$where shortcut starts in the repo folder"
+            Check ($l.IconLocation -match 'assets\\icon\.ico') "$where shortcut uses assets\icon.ico"
+          }
+
+          if ($script:bad) { Write-Host "$($script:bad) check(s) failed"; exit 1 }
+          exit 0
+
+      - name: Window smoke test (what the Desktop shortcut runs)
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $log = Join-Path (Get-Location).Path 'gui.log'
+          Remove-Item -LiteralPath $log -ErrorAction SilentlyContinue
+          $l = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'Spanish Practice.lnk'))
+          if (-not $l.TargetPath -or -not $l.Arguments) { Write-Host '::error::the Desktop shortcut has no target or no arguments'; exit 1 }
+          Write-Host "Starting: [$($l.TargetPath)] [$($l.Arguments)] in [$($l.WorkingDirectory)]"
+          $p = Start-Process -FilePath $l.TargetPath -ArgumentList $l.Arguments -WorkingDirectory $l.WorkingDirectory -PassThru
+          $null = $p.Handle   # keeps the exit code readable after the process ends
+          Start-Sleep -Seconds 20
+          $alive = -not $p.HasExited
+          Get-Process python, pythonw -ErrorAction SilentlyContinue | Where-Object MainWindowTitle |
+            ForEach-Object { Write-Host "Open window: $($_.ProcessName) '$($_.MainWindowTitle)'" }
+          $refused = $true
+          if ($alive) {
+            Write-Host 'Still running after 20 s.'
+            # Setup must refuse to run while the app from this folder is open.
+            $out = (cmd /d /c setup_windows.cmd -SkipTests -NoShortcuts 2>&1 | Out-String)
+            $rc = $LASTEXITCODE
+            Write-Host "---- setup_windows.cmd while the window is open: exit code $rc ----"
+            Write-Host $out.Trim()
+            if ($rc -ne 1 -or $out -notmatch 'Spanish Practice is open') {
+              Write-Host '::error::setup_windows.cmd did not refuse to run while Spanish Practice was open'
+              $refused = $false
+            }
+            Write-Host 'Closing the window.'
+            taskkill /PID $p.Id /T /F | Out-Host
+          } else {
+            Write-Host "::error::the window closed by itself within 20 s (exit code $($p.ExitCode))"
+          }
+          Start-Sleep -Seconds 2
+          $text = ''
+          if (Test-Path -LiteralPath $log) { $text = [string](Get-Content -LiteralPath $log -Raw -Encoding utf8) }
+          Write-Host '---- gui.log ----'
+          Write-Host $(if ($text) { $text } else { '(empty or not created)' })
+          Write-Host '-----------------'
+          $traceback = $text -match 'Traceback'
+          if ($traceback) { Write-Host '::error::gui.log has a Python traceback' }
+          if (-not $alive -or $traceback -or -not $refused) { exit 1 }
+          exit 0
+
+      - name: Run setup_windows.cmd again (update path; must be safe and quick)
+        shell: pwsh
+        timeout-minutes: 15
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $models = 'models\kokoro-v1.0.onnx', 'models\voices-v1.0.bin'
+          $before = @{}
+          foreach ($m in $models) { $before[$m] = (Get-Item -LiteralPath $m).LastWriteTimeUtc }
+          $clock = [Diagnostics.Stopwatch]::StartNew()
+          # From inside the folder this time, as a double-click does. -SkipTests:
+          # the first run already ran them.
+          cmd /d /c setup_windows.cmd -SkipTests
+          $rc = $LASTEXITCODE
+          $secs = [int]$clock.Elapsed.TotalSeconds
+          Write-Host "Second run: exit code $rc after $secs s"
+          $bad = 0
+          if ($rc -ne 0) { Write-Host "::error::the second run of setup_windows.cmd failed (exit code $rc)"; $bad++ }
+          foreach ($m in $models) {
+            if ((Get-Item -LiteralPath $m).LastWriteTimeUtc -ne $before[$m]) { Write-Host "::error::$m was downloaded again"; $bad++ }
+          }
+          $desktop = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Spanish Practice.lnk'
+          if (-not (Test-Path -LiteralPath $desktop)) { Write-Host "::error::$desktop is gone after the second run"; $bad++ }
+          & .venv\Scripts\python.exe -c "import faster_whisper, kokoro_onnx, sounddevice, tkinter; print('imports OK')"
+          if ($LASTEXITCODE -ne 0) { Write-Host '::error::the venv is broken after the second run'; $bad++ }
+          if ($secs -gt 300) { Write-Host "::warning::the second run took $secs s; re-running should not download or rebuild anything" }
+          if ($bad) { exit 1 }
+          exit 0
+
+  macos:
+    name: macOS install (setup_mac.sh)
+    # 10x billing on a private repo: there, only when started by hand.
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
+    runs-on: macos-15   # Apple Silicon (arm64); the macos-14 image is retired
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      # setup_mac.sh asks before installing uv; with uv already here it never asks.
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: false
+
+      - name: Install (./setup_mac.sh)
+        run: ./setup_mac.sh
+
+      - name: Check the install
+        run: |
+          test -x .venv/bin/python
+          .venv/bin/python -c "import sys, tkinter; print(sys.version, 'Tk', tkinter.TkVersion); sys.exit(sys.version_info[:2] != (3, 12))"
+          echo "$KOKORO_SHA256  models/kokoro-v1.0.onnx" | shasum -a 256 -c
+          echo "$VOICES_SHA256  models/voices-v1.0.bin" | shasum -a 256 -c
+          HF_HUB_OFFLINE=1 .venv/bin/python -c "from faster_whisper import WhisperModel; WhisperModel('small', device='cpu', compute_type='int8'); print('Whisper small loads offline')"
+
+      - name: Window smoke test (what Spanish Practice.command runs)
+        timeout-minutes: 5
+        run: |
+          rm -f gui.log
+          out="$RUNNER_TEMP/gui-output.txt"
+          .venv/bin/python gui.py >"$out" 2>&1 &
+          pid=$!
+          sleep 20
+          alive=yes
+          kill -0 "$pid" 2>/dev/null || alive=no
+          kill "$pid" 2>/dev/null || true
+          sleep 2
+          kill -9 "$pid" 2>/dev/null || true
+          echo "---- output ----"; cat "$out"
+          if [ -f gui.log ]; then echo "---- gui.log ----"; cat gui.log; fi
+          echo "----------------"
+          [ "$alive" = yes ] || { echo "::error::the window closed by itself within 20 s"; exit 1; }
+          if grep -q Traceback "$out" || { [ -f gui.log ] && grep -q Traceback gui.log; }; then
+            echo "::error::the window printed a Python traceback"; exit 1
+          fi
+
+      - name: Launcher scripts parse (make_mac_app.sh is not run; it edits the Dock)
+        run: |
+          bash -n make_mac_app.sh
+          bash -n "Spanish Practice.command"
